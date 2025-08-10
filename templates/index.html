@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tự tạo thời khóa biểu</title>
+</head>
+<body>
+    <h1>Chọn môn học</h1>
+    <form method="POST">
+        <select name="mon">
+            {% for mon in mon_hoc_list %}
+                <option value="{{ mon }}" {% if mon == selected_mon %}selected{% endif %}>{{ mon }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Tìm lớp</button>
+    </form>
+
+    {% if ket_qua is not none %}
+        <h2>Kết quả cho môn: {{ selected_mon }}</h2>
+        <table border="1">
+            <tr>
+                {% for col in ket_qua.columns %}
+                    <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+            {% for row in ket_qua.values %}
+                <tr>
+                    {% for cell in row %}
+                        <td>{{ cell }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
